@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cocina Económica El Real Mandil — Delivery</title>
+  <meta name="description" content="Pide a domicilio desde nuestra cocina económica: menú del día, guisos, bebidas y postres."/>
+  <link href="styles.css" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="container">
+    <div class="brand">
+      <span class="logo">🍲</span>
+      <div class="brand-text">
+        <h1 id="brandName">Cocina Económica El Real Mandil</h1>
+        <p class="muted">Rico, casero y a buen precio</p>
+      </div>
+    </div>
+    <nav>
+      <button class="tab-btn active" data-target="menu">Menú</button>
+      <button class="tab-btn" data-target="carrito">Carrito <span id="cartCount" class="badge">0</span></button>
+      <button class="tab-btn" data-target="pedido">Hacer pedido</button>
+    </nav>
+  </header>
+
+  <section class="container hero">
+    <div class="hero-text">
+      <h2>¡Pide a domicilio hoy!</h2>
+      <p>Entrega rápida en la zona. Horario: 9:00–16:00</p>
+      <div class="actions">
+        <a href="#" class="btn primary" data-target="menu">Ver Menú</a>
+        <a href="tel:+5215555555555" class="btn">Llamar</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <p class="muted">Total del carrito</p>
+      <h3 id="heroTotal">$0.00</h3>
+      <button id="goToCart" class="btn primary-outline">Ir al carrito</button>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- FILTROS -->
+    <div class="filters" id="filters">
+      <input id="searchInput" class="input" placeholder="Buscar platillo..." />
+      <select id="categorySelect" class="input">
+        <option value="todas">Todas las categorías</option>
+      </select>
+      <select id="sortSelect" class="input">
+        <option value="popular">Ordenar: Más populares</option>
+        <option value="precio_asc">Precio: bajo a alto</option>
+        <option value="precio_desc">Precio: alto a bajo</option>
+      </select>
+    </div>
+
+    <!-- MENÚ -->
+    <section id="menu" class="tab active">
+      <div id="menuGrid" class="grid"></div>
+    </section>
+
+    <!-- CARRITO -->
+    <section id="carrito" class="tab">
+      <div id="cartEmpty" class="card center muted">Tu carrito está vacío.</div>
+      <div id="cartList"></div>
+      <div id="cartTotals" class="card totals">
+        <div class="row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div class="row"><span>Envío</span><span id="envio">$0.00</span></div>
+        <div class="row total"><span>Total</span><span id="total">$0.00</span></div>
+        <div class="row">
+          <button id="emptyCart" class="btn danger">Vaciar</button>
+          <button class="btn primary" data-target="pedido">Continuar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEDIDO -->
+    <section id="pedido" class="tab">
+      <form id="orderForm" class="card form">
+        <h3>Datos de entrega</h3>
+        <div class="grid-2">
+          <label>Nombre*
+            <input class="input" name="nombre" required placeholder="Juan Pérez" />
+          </label>
+          <label>Teléfono*
+            <input class="input" name="telefono" required placeholder="55 1234 5678" />
+          </label>
+        </div>
+        <label>Dirección*
+          <input class="input" name="direccion" required placeholder="Calle, número, colonia" />
+        </label>
+        <label>Notas
+          <textarea class="input" name="notas" placeholder="Sin cebolla, tocar timbre, etc."></textarea>
+        </label>
+        <label>Método de pago
+          <select class="input" name="pago">
+            <option>Efectivo</option>
+            <option>Transferencia</option>
+          </select>
+        </label>
+        <div class="row">
+          <button id="sendWhatsApp" class="btn primary" type="submit">Enviar pedido por WhatsApp</button>
+          <button id="saveDraft" class="btn">Guardar borrador</button>
+        </div>
+        <p class="muted small">Al enviar el pedido se abrirá WhatsApp con el resumen para confirmarlo.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <div>© <span id="year"></span> <span id="footerBrand">Cocina Económica</span></div>
+    <div class="muted small">Versión 0.1.0 · Hecho con HTML/CSS/JS · Publicado en GitHub Pages</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
